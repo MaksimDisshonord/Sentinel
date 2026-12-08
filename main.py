@@ -28,13 +28,16 @@ def make_table():
     return group
 
 def cpu(table):
-    table.add_row("CPU Used",f"{psutil.cpu_percent(interval=1)}%")
     table.add_row("Logical processors",f"{psutil.cpu_count(logical=True)}")
     table.add_row("Physical processors",f"{psutil.cpu_count(logical=False)}")
+    table.add_row("CPU Used", f"{psutil.cpu_percent(interval=1)}%")
 
 
 def memory(table):
+    table.add_row("Memory Total", f"{round(psutil.virtual_memory().total / (1024 ** 3), 2)} GB")
+    table.add_row("Memory Available", f"{round(psutil.virtual_memory().available / (1024 ** 3))} GB")
     table.add_row("Memory Used",f"{round(psutil.virtual_memory().used / (1024 ** 3), 2)} GB")
+
 
 
 def disk(table):
@@ -48,4 +51,4 @@ with Live(make_table()) as live:
         live.update(make_table())
 
 
-#Следовать задумкам-придумкам и мапе :)
+#Похоже на этом все
